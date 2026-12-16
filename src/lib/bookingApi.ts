@@ -17,7 +17,7 @@ export interface Availability {
 }
 export interface PublicAppointment {
   appointmentCode: string; assistanceType: string; officeSlug: string; officeName: string;
-  fullName: string; firstName: string; middleName: string; lastName: string; birthdate: string;
+  fullName: string; firstName: string; middleName: string; lastName: string; suffix?: string; birthdate?: string;
   email: string; cellNumber: string; appointmentDate: string; timeSlot: string; status: BookingStatus;
   cancellationReason: string; canCancel: boolean; remainingSlots?: number; dailyCapacity?: number;
 }
@@ -60,8 +60,8 @@ export const getAvailability = (date: string, officeSlug: string) => {
   return request<Availability>(`/availability?${params.toString()}`);
 };
 export function createBooking(input: {
-  typeOfAssistance: string; officeSlug: string; firstName: string; middleName: string; lastName: string;
-  birthdate: string; cellNumber: string; email: string; appointmentDate: string; timeSlot: string;
+  typeOfAssistance: string; officeSlug: string; firstName: string; middleName: string; lastName: string; suffix?: string;
+  cellNumber: string; email: string; appointmentDate: string; timeSlot: string;
 }) { return request<PublicAppointment>('', { method: 'POST', body: JSON.stringify(input) }); }
 export const lookupBooking = (input: { appointmentCode: string; cellNumber: string }) =>
   request<{ appointment: PublicAppointment }>('/lookup', { method: 'POST', body: JSON.stringify(input) });
