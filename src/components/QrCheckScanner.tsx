@@ -61,10 +61,6 @@ export default function QrCheckScanner({ onApplicantDetected }: QrCheckScannerPr
   const [fileScanMessage, setFileScanMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [scanningFile, setScanningFile] = useState(false);
   const isSecure = typeof window !== 'undefined' ? window.isSecureContext : true;
-  const httpsUrl =
-    typeof window !== 'undefined' && window.location.protocol === 'http:'
-      ? `https://${window.location.hostname}:3443${window.location.pathname}${window.location.search}`
-      : '';
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -214,23 +210,13 @@ export default function QrCheckScanner({ onApplicantDetected }: QrCheckScannerPr
           />
         </div>
       ) : (
-        <div className="space-y-2.5 rounded-xl border border-[#2e3192]/15 bg-white p-4 text-center text-xs text-slate-600">
+        <div className="space-y-1.5 rounded-xl border border-[#2e3192]/15 bg-white p-4 text-center text-xs text-slate-600">
           <p className="font-semibold text-[#2e3192]">
-            Live camera streaming requires a secure HTTPS connection (`https://`) or `localhost`.
+            Live camera streaming requires HTTPS (`https://`) or `localhost`.
           </p>
           <p className="text-slate-500">
-            Click <b>Upload / Take QR Photo</b> above to capture a photo with your camera or upload an image of your PhilSys QR code—or switch to the HTTPS port for live camera scanning:
+            Click <b>Upload / Take QR Photo</b> above to capture a photo with your camera or upload an image of your PhilSys QR code.
           </p>
-          {httpsUrl && (
-            <div>
-              <a
-                href={httpsUrl}
-                className="inline-flex h-8 items-center justify-center rounded-lg border border-[#2e3192] px-3 text-xs font-bold text-[#2e3192] hover:bg-[#f6f7ff]"
-              >
-                Open HTTPS Scanner ({httpsUrl})
-              </a>
-            </div>
-          )}
         </div>
       )}
 
