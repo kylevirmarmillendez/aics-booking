@@ -7,7 +7,7 @@ Standalone Next.js app for the public DSWD Assistance to Individuals in Crisis S
 - Select a DSWD office and review capacity information.
 - Four-language data privacy notice (English, Filipino, Bisaya, Ilonggo), with acknowledgment required before continuing.
 - Choose an assistance type and a date/time based on live booking rules, holidays, and office availability.
-- Review assistance-type requirements, enter applicant details, and optionally scan supported National ID QR codes to prefill the name.
+- Review assistance-type requirements and enter applicant details.
 - Create a booking and download its confirmation image.
 - Look up an existing booking by reference code and mobile number, and cancel eligible bookings.
 - Responsive, accessible UI styled with DSWD colors and logo.
